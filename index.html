@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Kavya ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        background: radial-gradient(circle at top left, #2c003e, #1a001f);
+        color: #fff;
+    }
+
+    .container {
+        text-align: center;
+        padding: 40px 25px;
+        border: 3px solid rgba(255,255,255,0.2);
+        border-radius: 30px;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 0 40px rgba(255,0,102,0.3), 0 0 80px rgba(255,0,102,0.2);
+        position: relative;
+        z-index: 10;
+        max-width: 750px;
+    }
+
+    h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: 4rem;
+        margin-bottom: 20px;
+        color: #ff3399;
+        text-shadow: 0 0 15px #ff66b3, 0 0 25px #ff1a8c;
+        animation: fadeDown 2s ease;
+    }
+
+    #quote {
+        font-size: 1.5rem;
+        min-height: 60px;
+        line-height: 1.6;
+        font-weight: 500;
+        color: #ffd6eb;
+        text-shadow: 0 0 5px #ff99cc;
+        animation: slideFade 2s ease;
+        margin-bottom: 25px;
+    }
+
+    .proposal {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #ff66b3;
+        text-shadow: 0 0 20px #ff4d94;
+        animation: popIn 2.5s ease;
+    }
+
+    .hearts, .particles {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .heart, .particle {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        background: #ff66b3;
+        transform: rotate(45deg);
+        animation: floatUp linear infinite;
+        border-radius: 4px 4px 0 0;
+    }
+    .heart::before, .heart::after {
+        content: "";
+        position: absolute;
+        width: 18px; height: 18px;
+        background: #ff66b3;
+        border-radius: 50%;
+    }
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: -9px; top: 0; }
+
+    @keyframes fadeDown { from {opacity:0; transform: translateY(-30px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes popIn { from {opacity:0; transform: scale(0.7);} to {opacity:1; transform: scale(1);} }
+    @keyframes slideFade { 0%{opacity:0; transform: translateX(50px);}50%{opacity:1;transform:translateX(0);}100%{opacity:0; transform:translateX(-50px);} }
+    @keyframes floatUp { 0%{transform: translateY(100vh) rotate(45deg); opacity:0;} 15%{opacity:1;} 100%{transform: translateY(-20vh) rotate(45deg); opacity:0;} }
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+    <h1>For Kavya ❤️</h1>
+    <div id="quote"></div>
+    <div class="proposal">
+        Kavya…<br>
+        <span style="font-size:2.2rem;">Will you make me the happiest person alive? 💖</span>
+    </div>
+</div>
+
+<script>
+    // Rotating Powerful Quotes
+    const quotes = [
+        "Kavya, you make every moment brighter than the sun.",
+        "With you, I feel like I’m home, no matter where I am.",
+        "Your laughter is my favorite melody.",
+        "Every heartbeat whispers your name.",
+        "Being with you makes life beautiful in ways words can’t explain."
+    ];
+
+    let index = 0;
+    const quoteEl = document.getElementById("quote");
+
+    function rotateQuotes() {
+        quoteEl.style.opacity = 0;
+        setTimeout(() => {
+            quoteEl.innerHTML = quotes[index];
+            quoteEl.style.opacity = 1;
+            index = (index + 1) % quotes.length;
+        }, 400);
+    }
+    rotateQuotes();
+    setInterval(rotateQuotes, 4000);
+
+    // Floating Hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+        heart.style.opacity = Math.random();
+        document.getElementById("hearts").appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 300);
+
+    // Floating Particles
+    function createParticle() {
+        const particle = document.createElement("div");
+        particle.className = "particle";
+        particle.style.width = particle.style.height = Math.random()*6 + 2 + "px";
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.background = `rgba(255,255,255,${Math.random()})`;
+        particle.style.animationDuration = 3 + Math.random() * 3 + "s";
+        document.getElementById("particles").appendChild(particle);
+        setTimeout(() => particle.remove(), 6000);
+    }
+    setInterval(createParticle, 150);
+</script>
+
+</body>
+</html>
